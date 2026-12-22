@@ -7,65 +7,150 @@
 <meta name="description" content="Fundlib rassemble votre patrimoine sur une page et vous aide à lire vos actions comme un propriétaire. Sans publicité, sans compte : vos données restent dans votre téléphone.">
 <meta property="og:title" content="Fundlib — votre patrimoine et vos actions, lus comme un propriétaire">
 <meta property="og:description" content="Sans publicité, sans compte : vos données restent dans votre téléphone.">
-<meta property="og:image" content="images/Fundlib-banniere.jpg">
+<meta property="og:image" content="https://carelsebastien-lab.github.io/fundlib-site/images/Fundlib-banniere.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="accueil">
 <div class="page">
   <header>
     <a class="logo" href="./"><img src="images/logo.svg" alt="" width="52" height="39"><span>FUNDLIB<small>FUNDARE LIBERTATEM</small></span></a>
     <nav><a href="indice.html">Portefeuille Fundlib</a><a href="#testeur">Devenir testeur</a><a href="confidentialite.html">Confidentialité</a></nav>
   </header>
 
-  <h1>Votre patrimoine et vos actions, lus comme un propriétaire.</h1>
-  <p class="chapeau">Fundlib rassemble votre patrimoine sur une seule page et vous aide à lire vos actions avec les comptes publiés des sociétés. Sans publicité, sans compte : vos données restent dans votre téléphone.</p>
-  <span class="pastille">Bientôt sur Google Play · test en préparation</span>
+  <main>
+  <section class="hero">
+    <div class="hero-texte">
+      <h1>Votre patrimoine et vos actions, lus comme un propriétaire.</h1>
+      <p class="chapeau">Fundlib rassemble votre patrimoine sur une seule page et vous aide à lire vos actions avec les comptes publiés des sociétés. Sans publicité, sans compte&nbsp;: vos données restent dans votre téléphone.</p>
+      <p class="hero-suite"><span class="pastille">Bientôt sur Google Play&nbsp;· test en préparation</span> <a class="hero-lien" href="#testeur">Devenir testeur</a></p>
+    </div>
+    <div class="tel"><img src="images/capture-accueil.webp" width="640" height="1385" alt="L’accueil de Fundlib : le patrimoine net, sa courbe sur cinq ans, puis les placements, les liquidités, les biens et les crédits." fetchpriority="high"></div>
+  </section>
+  <ul class="socle" aria-label="En bref">
+    <li>Sans publicité</li>
+    <li>Sans compte</li>
+    <li>Vos données restent dans votre téléphone</li>
+  </ul>
+  <p class="date legende">Captures faites avec l’appli d’exemple&nbsp;: les sociétés et les montants sont inventés.</p>
 
-  <h2>Ce que fait Fundlib</h2>
-  <div class="cartes">
-    <div class="carte"><h3>Tout le patrimoine sur une page</h3><p>Comptes, livrets, assurance-vie, PEA, compte-titres, immobilier et crédits. Le patrimoine net, sa courbe dans le temps, et une note sur 100 qui montre ce qui la fait baisser.</p></div>
-    <div class="carte"><h3>Les actions lues comme un propriétaire</h3><p>Plus de 6 600 sociétés dans la base, dont plus de 5 000 avec leurs comptes publiés. La qualité, le prix, le PER dans le temps, la comparaison avec l’or et le S&amp;P 500.</p></div>
-    <div class="carte"><h3>Le Portefeuille Fundlib</h3><p>Un indice de 20 sociétés choisies chaque trimestre par des règles fixes et publiques : qualité durable et prix raisonnable. <a href="indice.html">Comment il fonctionne</a></p></div>
-    <div class="carte"><h3>Vos règles, au bon moment</h3><p>Vos règles d’investissement écrites, rappelées quand elles comptent, et un journal de vos décisions. Un tri des sociétés selon vos propres critères.</p></div>
-  </div>
+  <section class="fonctions">
+    <h2>Ce que fait Fundlib</h2>
 
-  <h2>En images</h2>
-  <div class="galerie" aria-label="Captures d’écran de l’appli d’exemple">
-    <img src="images/Fundlib-capture-1.jpg" alt="Accueil : le patrimoine net et sa courbe" loading="lazy">
-    <img src="images/Fundlib-capture-2.jpg" alt="Portefeuille comparé à l’or et au S&amp;P 500" loading="lazy">
-    <img src="images/Fundlib-capture-3.jpg" alt="Fiche d’une société et sa note" loading="lazy">
-    <img src="images/Fundlib-capture-4.jpg" alt="La base de plus de 6 600 sociétés" loading="lazy">
-    <img src="images/Fundlib-capture-5.jpg" alt="La note du patrimoine sur 100" loading="lazy">
-    <img src="images/Fundlib-capture-6.jpg" alt="La sauvegarde : les données restent dans le téléphone" loading="lazy">
-  </div>
-  <p class="date">Captures faites avec l’appli d’exemple : les sociétés et les montants sont inventés.</p>
+    <article class="fonction">
+      <div class="fonction-texte">
+        <h3>Tout le patrimoine sur une page</h3>
+        <p>Comptes, livrets, assurance-vie, PEA, compte-titres, immobilier et crédits. Le patrimoine net, sa courbe dans le temps, et une note sur 100 qui montre ce qui la fait baisser.</p>
+      </div>
+      <figure>
+        <div class="tel"><img src="images/capture-patrimoine.webp" width="640" height="1385" alt="L’écran Patrimoine : ce que je possède, ce que je dois, et la répartition des biens en anneau." loading="lazy"></div>
+      </figure>
+    </article>
 
+    <article class="fonction">
+      <div class="fonction-texte">
+        <h3>Les actions lues comme un propriétaire</h3>
+        <p>Plus de 6&nbsp;600 sociétés dans la base, dont plus de 5&nbsp;000 avec leurs comptes publiés. La qualité, le prix, le PER dans le temps, la comparaison avec l’or et le S&amp;P&nbsp;500.</p>
+      </div>
+      <figure>
+        <div class="tel"><img src="images/capture-societe.webp" width="640" height="1385" alt="La fiche d’une société inventée : son cours sur cinq ans, puis son PER dans le temps, entre 13,9 et 24,3." loading="lazy"></div>
+      </figure>
+    </article>
+
+    <article class="fonction">
+      <div class="fonction-texte">
+        <h3>Vos règles, au bon moment</h3>
+        <p>Vos règles d’investissement écrites, rappelées quand elles comptent, et un journal de vos décisions. Un tri des sociétés selon vos propres critères.</p>
+      </div>
+      <figure>
+        <div class="tel"><img src="images/capture-regles.webp" width="640" height="1385" alt="L’écran Vos règles : poids maximum d’une société, poids maximum d’un secteur et matelas de précaution, tous trois respectés." loading="lazy"></div>
+      </figure>
+    </article>
+
+    <section class="bande">
+      <h3>Le Portefeuille Fundlib</h3>
+      <p>Un indice de 20 sociétés choisies chaque trimestre par des règles fixes et publiques&nbsp;: qualité durable et prix raisonnable. <a href="indice.html">Comment il fonctionne</a></p>
+    </section>
+
+    <article class="fonction">
+      <div class="fonction-texte">
+        <h3>Cacher les montants</h3>
+        <p>Touchez l’œil&nbsp;: les montants de vos comptes sont remplacés par «&nbsp;••••&nbsp;», jusque dans les formulaires. L’image que vous partagez part sans montant, et le lecteur d’écran dit «&nbsp;montant caché&nbsp;». Les pourcentages, les dates, les notes et le cours des actions restent visibles. Utile dans le train, ou pour montrer l’appli à quelqu’un.</p>
+      </div>
+      <figure>
+        <input class="oeil-case" type="checkbox" id="cacher" checked>
+        <div class="tel">
+          <img class="montre" src="images/capture-accueil.webp" width="640" height="1385" alt="L’accueil avec les montants visibles." loading="lazy">
+          <img class="cache" src="images/capture-accueil-cache.webp" width="640" height="1385" alt="Le même accueil : chaque montant est remplacé par quatre points." loading="lazy">
+          <label class="oeil-zone" for="cacher"></label>
+        </div>
+        <label class="oeil-bouton" for="cacher">Cacher les montants</label>
+      </figure>
+    </article>
+  </section>
+
+  <div class="reperes">
+  <section>
   <h2>Vos données restent chez vous</h2>
   <ul class="points">
-    <li>Pas de compte à créer, pas de publicité, pas de mesure d’audience.</li>
-    <li>Tout est enregistré dans votre téléphone ; vous gardez votre sauvegarde dans un fichier.</li>
-    <li>L’appli ne fait que recevoir des données publiques : comptes publiés des sociétés, taux de change, taux directeurs.</li>
+    <li>Pas d’inscription, pas de publicité, pas de mesure d’audience.</li>
+    <li>Tout est enregistré dans votre téléphone&nbsp;; vous gardez votre sauvegarde dans un fichier.</li>
+    <li>Sans option activée, l’appli ne fait que recevoir des données publiques&nbsp;: comptes publiés des sociétés, taux de change, taux directeurs.</li>
+    <li>Certaines options envoient des données, seulement si vous les activez&nbsp;: le classement des portefeuilles (un pseudonyme et des performances en pourcentage, avec un compte anonyme), l’intelligence artificielle avec votre propre clé (les informations de votre demande) et les cours demandés à un fournisseur avec votre clé (le symbole de la société ou la date de la séance). <a href="confidentialite.html">Le&nbsp;détail</a></li>
   </ul>
-
+  </section>
+  <section>
   <h2>Ce que Fundlib ne fait pas</h2>
   <div class="non">
-    <p>Aucun conseil d’achat ou de vente : Fundlib montre des constats datés et sourcés, la décision vous appartient. Fundlib ne gère pas d’argent et ne passe aucun ordre. Investir comporte un risque de perte en capital.</p>
+    <p>Aucun conseil d’achat ou de vente&nbsp;: Fundlib montre des constats datés et sourcés, la décision vous appartient. Fundlib ne gère pas d’argent et ne passe aucun ordre. Investir comporte un risque de perte en capital.</p>
+  </div>
+  </section>
   </div>
 
-  <h2 id="testeur">Devenir testeur</h2>
+  <section class="testeur" id="testeur">
+  <h2>Devenir testeur</h2>
   <div class="texte">
-    <p>Avant sa sortie, Fundlib passe par un test fermé sur Google Play : une douzaine de testeurs Android, pendant 14 jours. Il suffit d’un téléphone Android et d’une adresse Gmail.</p>
+    <p>Avant sa sortie, Fundlib passe par un test fermé sur Google Play&nbsp;: une douzaine de testeurs Android, pendant 14 jours. Il suffit d’un téléphone Android et d’une adresse Gmail.</p>
     <p><strong>L’inscription ouvre très bientôt sur cette page.</strong></p>
   </div>
+  </section>
+
+  <!--
+    VIDÉOS ET RÉSEAUX SOCIAUX : bloc éteint, rien ne s’affiche.
+    Pour l’allumer, quand les comptes existent :
+      1. Déposer l’extrait dans « videos/extrait.mp4 » (30 secondes environ, moins de 5 Mo)
+         et son image d’attente dans « images/extrait-video.webp ».
+      2. Remplacer les deux adresses ADRESSE-... par les vraies. Supprimer la ligne d’un réseau qui n’existe pas.
+      3. Effacer la ligne « DÉBUT DU BLOC » avec tout ce qui est au-dessus, jusqu’au signe d’ouverture
+         du commentaire compris, puis la ligne « FIN DU BLOC » avec le signe de fermeture.
+    Garder un fichier vidéo du site et de simples liens : un lecteur YouTube intégré déposerait des cookies,
+    et la page Confidentialité dit que ce site n’en dépose aucun.
+    DÉBUT DU BLOC
+
+  <section class="videos" id="videos">
+    <div>
+      <h2>Fundlib en vidéo</h2>
+      <p>Un extrait ici, les vidéos entières sur nos chaînes.</p>
+      <ul>
+        <li><a href="ADRESSE-YOUTUBE">YouTube</a></li>
+        <li><a href="ADRESSE-INSTAGRAM">Instagram</a></li>
+      </ul>
+    </div>
+    <video controls preload="none" playsinline width="1280" height="720" poster="images/extrait-video.webp" aria-label="Extrait vidéo de Fundlib">
+      <source src="videos/extrait.mp4" type="video/mp4">
+    </video>
+  </section>
+
+    FIN DU BLOC -->
+  </main>
 
   <footer>
     <p>Fundlib est fait par Sébastien Carel, entrepreneur individuel, artisan et investisseur particulier.</p>
-    <p>Données publiques : SEC EDGAR (États-Unis), rapports ESEF recueillis par filings.xbrl.org (Europe), Wikidata, Banque centrale européenne. Les noms de sociétés cités appartiennent à leurs propriétaires.</p>
-    <p><a href="confidentialite.html">Confidentialité et avertissement</a> · <a href="mentions-legales.html">Mentions légales</a> · © 2026 Fundlib</p>
+    <p>Données publiques&nbsp;: SEC EDGAR (États-Unis), rapports ESEF recueillis par filings.xbrl.org (Europe), Wikidata, Banque centrale européenne. Les noms de sociétés cités appartiennent à leurs propriétaires.</p>
+    <p><a href="confidentialite.html">Confidentialité et avertissement</a>&nbsp;· <a href="mentions-legales.html">Mentions légales</a>&nbsp;· © 2026 Fundlib</p>
   </footer>
 </div>
 </body>

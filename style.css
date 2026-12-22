@@ -35,3 +35,86 @@ footer p { margin: 6px 0; }
 .texte p { margin: 0 0 14px; }
 .date { color: var(--doux); font-size: 15px; }
 nav a:first-child { margin-left: 0; }
+
+/* Lien au clavier : le même contour sur toutes les pages */
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+/* ---------- Page d’accueil seulement ---------- */
+:root { --coque: #1A2230; }
+@media (prefers-color-scheme: dark) { :root { --coque: #3A4654; } }
+.accueil .page { max-width: 1120px; padding-left: 20px; padding-right: 20px; }
+.accueil nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.accueil nav a { margin: 0; padding: 4px 0; }
+
+.tel { position: relative; width: 100%; max-width: 304px; margin: 0 auto; padding: 8px; background: var(--coque); border-radius: 38px; }
+.tel img { display: block; width: 100%; height: auto; border-radius: 30px; background: #F5F2EB; }
+
+/* Le téléphone est posé sur le socle du temple : deux marches, les trois faits gravés entre elles */
+.hero { display: grid; gap: 36px; padding-top: 28px; }
+.accueil h1 { font-size: clamp(38px, 5.3vw, 64px); font-weight: 500; line-height: 1.06; letter-spacing: -.012em; margin: 0 0 22px; text-wrap: balance; }
+.accueil .chapeau { margin-bottom: 26px; }
+.hero-suite { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 0; }
+.hero-lien { font-weight: 600; padding: 10px 0; }
+.socle { list-style: none; margin: 0; padding: 20px 0; display: grid; grid-template-columns: .8fr .7fr 1.6fr; gap: 10px; align-items: center; text-align: center;
+  border-top: 7px solid var(--accent); border-bottom: 7px solid var(--accent); font: 500 17px/1.25 Newsreader, Georgia, serif; text-wrap: balance; }
+
+.fonctions { padding-top: 40px; }
+.accueil h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 500; letter-spacing: -.008em; text-wrap: balance; }
+.legende { margin: 14px 0 0; text-align: center; text-wrap: balance; }
+.fonction { display: grid; gap: 28px; padding-top: 56px; }
+.fonction h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 500; margin-bottom: 12px; text-wrap: balance; }
+.fonction p { margin: 0; font-size: 18px; color: var(--doux); max-width: 30em; }
+.fonction figure { margin: 0; position: relative; }
+/* Le Portefeuille Fundlib : une bande sans image, entre deux fonctions */
+.bande { margin-top: 56px; padding: 32px 24px; background: var(--accent-fond); border-radius: 6px; }
+.bande h3 { font-size: clamp(26px, 3vw, 34px); font-weight: 500; margin-bottom: 12px; text-wrap: balance; }
+.bande p { margin: 0; font-size: 18px; max-width: 34em; }
+
+/* L’œil : une case à cocher, sans script */
+/* collante : la case reste dans l’écran avec le téléphone, sinon la page saute vers elle quand on touche l’œil ou l’interrupteur */
+.oeil-case { position: sticky; top: 50vh; display: block; opacity: 0; width: 1px; height: 1px; margin: 0 auto -1px; pointer-events: none; }
+.oeil-case:checked ~ .tel .montre, .oeil-case:not(:checked) ~ .tel .cache { display: none; }
+.oeil-zone { position: absolute; left: 69.6%; top: 2%; width: 12%; aspect-ratio: 1; border-radius: 50%; cursor: pointer; box-shadow: 0 0 0 2px #1E528C; }
+.oeil-zone::after { content: ""; position: absolute; inset: -8px; }
+/* bleu fixe : la capture reste claire dans les deux thèmes */
+.oeil-case:focus-visible ~ .tel .oeil-zone { outline: 3px solid #1E528C; outline-offset: 4px; }
+.oeil-bouton { display: flex; width: max-content; align-items: center; gap: 12px; margin: 14px auto 0; padding: 8px 4px; font-weight: 600; cursor: pointer; }
+.oeil-bouton::before { content: ""; width: 46px; height: 26px; border-radius: 13px; border: 2px solid var(--doux); background: radial-gradient(circle at 11px 50%, var(--doux) 7px, transparent 7.5px); }
+.oeil-case:checked ~ .oeil-bouton::before { border-color: var(--accent); background: radial-gradient(circle at 31px 50%, var(--fond) 7px, var(--accent) 7.5px); }
+.oeil-case:focus-visible ~ .oeil-bouton { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.reperes { display: grid; gap: 48px; margin-top: 88px; }
+.reperes h2 { font-size: clamp(28px, 3.1vw, 36px); margin: 0 0 16px; }
+.reperes ul.points li { margin: 10px 0; }
+.testeur { margin-top: 88px; padding: 36px 24px; background: #1E528C; color: #FFFFFF; border-radius: 6px; scroll-margin-top: 20px; }
+.testeur h2 { margin: 0 0 16px; }
+.testeur .texte p:last-child { margin: 0; }
+
+/* Vidéos : le bloc est éteint dans index.html */
+.videos { display: grid; gap: 28px; margin-top: 88px; }
+.videos h2 { margin: 0 0 12px; }
+.videos ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.videos video { display: block; width: 100%; height: auto; background: var(--coque); border-radius: 6px; }
+
+@media (max-width: 479px) {
+  /* le lien « Devenir testeur » est déjà juste au-dessous, sous le titre */
+  .accueil nav a[href="#testeur"] { display: none; }
+  .accueil .pastille { font-size: 13.5px; padding: 8px 12px; white-space: nowrap; }
+  .hero { padding-top: 14px; gap: 32px; }
+}
+
+@media (min-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 56px); align-items: center; padding-top: 20px; }
+  .socle { grid-template-columns: 1fr 1fr 1.55fr; padding: 24px 0; font-size: 23px; }
+  .fonctions { padding-top: 64px; }
+  .fonction { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; align-items: center; padding-top: 0; }
+  .fonction:first-of-type { margin-top: 36px; }
+  .fonction + .fonction { margin-top: -110px; }
+  .fonction:nth-of-type(even) figure { order: -1; }
+  .fonction:nth-of-type(odd) .fonction-texte { justify-self: end; }
+  .bande { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; align-items: center; margin: 72px 0; padding: 48px 56px; }
+  .bande h3 { margin: 0; }
+  .reperes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; margin-top: 128px; }
+  .testeur { margin-top: 112px; padding: 56px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 72px; }
+  .videos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: center; margin-top: 112px; }
+}
