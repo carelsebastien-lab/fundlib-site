@@ -31,8 +31,9 @@ ul.points li { margin: 6px 0; }
 .non { border-left: 3px solid var(--trait); padding-left: 16px; }
 footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--trait); color: var(--doux); font-size: 14px; }
 footer p { margin: 6px 0; }
-.texte { max-width: 42em; }
+.texte { max-width: 42em; overflow-wrap: anywhere; }
 .texte p { margin: 0 0 14px; }
+.texte p[id] { scroll-margin-top: 20px; }
 .date { color: var(--doux); font-size: 15px; }
 nav a:first-child { margin-left: 0; }
 
@@ -89,6 +90,13 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 .testeur { margin-top: 88px; padding: 36px 24px; background: #1E528C; color: #FFFFFF; border-radius: 6px; scroll-margin-top: 20px; }
 .testeur h2 { margin: 0 0 16px; }
 .testeur .texte p:last-child { margin: 0; }
+/* Panneau bleu dans les deux thèmes : liens, bouton et contour du clavier en blanc */
+.testeur a { color: #FFFFFF; }
+.testeur a:focus-visible { outline-color: #FFFFFF; }
+.testeur .ecrire { display: grid; justify-items: start; gap: 14px; margin: 22px 0; }
+.testeur .ecrire strong { display: block; }
+.testeur .bouton { display: inline-flex; align-items: center; text-align: center; min-height: 48px; padding: 10px 24px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #1E528C; font-weight: 600; text-decoration: none; }
+.testeur .bouton:focus-visible { border-radius: 6px; }
 
 /* Vidéos : le bloc est éteint dans index.html */
 .videos { display: grid; gap: 28px; margin-top: 88px; }
