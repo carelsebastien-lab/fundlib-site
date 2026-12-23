@@ -34,6 +34,7 @@ footer p { margin: 6px 0; }
 .texte { max-width: 42em; overflow-wrap: anywhere; }
 .texte p { margin: 0 0 14px; }
 .texte p[id] { scroll-margin-top: 20px; }
+.uni { white-space: nowrap; }
 .date { color: var(--doux); font-size: 15px; }
 nav a:first-child { margin-left: 0; }
 
@@ -94,7 +95,8 @@ a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-
 .testeur a { color: #FFFFFF; }
 .testeur a:focus-visible { outline-color: #FFFFFF; }
 .testeur .ecrire { display: grid; justify-items: start; gap: 14px; margin: 22px 0; }
-.testeur .ecrire strong { display: block; }
+/* l’adresse se sélectionne en entier : elle est là pour être copiée */
+.testeur .ecrire strong { display: block; -webkit-user-select: all; user-select: all; }
 .testeur .bouton { display: inline-flex; align-items: center; text-align: center; min-height: 48px; padding: 10px 24px; border: 2px solid #FFFFFF; border-radius: 6px; background: #FFFFFF; color: #1E528C; font-weight: 600; text-decoration: none; }
 .testeur .bouton:focus-visible { border-radius: 6px; }
 
