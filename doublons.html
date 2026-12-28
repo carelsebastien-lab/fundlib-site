@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mes ETF font-ils doublon ? Comparer deux ou trois ETF — Fundlib</title>
+<meta name="description" content="Choisissez deux ou trois ETF (CW8, PSP5, WPEA, PUST…) et voyez ce qu’ils ont en commun : pourcentage, sociétés, secteurs, pays. Gratuit, sans compte, calculé dans votre navigateur.">
+<meta property="og:title" content="Mes ETF font-ils doublon ?">
+<meta property="og:description" content="Comparez deux ou trois ETF : ce qu’ils ont en commun, et ce que le second ajoute vraiment.">
+<meta property="og:image" content="https://carelsebastien-lab.github.io/fundlib-site/images/Fundlib-banniere.jpg">
+<link rel="canonical" href="https://carelsebastien-lab.github.io/fundlib-site/doublons.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--a:#1E528C;--b:#C08A24;--c:#2F7D6B;--piste:#EDE8DC}
+@media (prefers-color-scheme:dark){:root{--a:#5A93D6;--b:#D8A441;--c:#4FB39B;--piste:#222D39}}
+.doublons *{min-width:0}
+.doublons h1,.doublons h2,.doublons h3{font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+.doublons h1{font-size:clamp(34px,7vw,56px);letter-spacing:-.012em;margin-top:26px;max-width:none}
+.doublons h2{font-size:clamp(26px,4.4vw,36px)}
+.doublons button,.doublons input{font:inherit;color:inherit}
+.doublons :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.doublons .lien{color:var(--accent)}
+.doux{color:var(--doux)}
+.tete{max-width:34em;margin:12px 0 24px;font-size:18px;color:var(--doux)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.outil{display:grid;gap:22px;background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:20px}
+.choix{display:grid;gap:12px;align-content:start}
+.champ{position:relative}
+.champ label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--doux);margin-bottom:4px}
+.pion{width:12px;height:12px;border-radius:50%;flex:none}
+.champ input[type=text]{width:100%;min-height:52px;font-size:17px;padding:8px 14px;border:1.5px solid var(--trait);border-radius:12px;background:var(--fond);text-overflow:ellipsis}
+.liste{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:6px;list-style:none;background:var(--carte);border:1px solid var(--trait);border-radius:14px;box-shadow:0 14px 34px rgb(0 0 0/.2);max-height:330px;overflow:auto}
+.liste li{padding:9px 10px;border-radius:9px;cursor:pointer;line-height:1.3}
+.liste li[aria-selected=true]{background:var(--accent-fond)}
+.liste li[aria-disabled=true]{cursor:default;color:var(--doux)}
+.liste small{display:block;font-size:14px;color:var(--doux)}
+.lien{background:none;border:0;padding:0;min-height:44px;color:var(--accent);font-weight:600;cursor:pointer;text-align:left}
+.idees{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:3px 20px;scrollbar-width:none}
+.idees button{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid var(--trait);background:none;font-size:15px;cursor:pointer}
+.resultat{text-align:center}
+.resultat svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.resultat circle{transition:cx .5s cubic-bezier(.2,.8,.2,1)}
+.noms{display:flex;justify-content:space-between;gap:14px;font-size:15px;line-height:1.3;max-width:440px;margin:0 auto 10px;text-align:left}
+.noms b{display:block;font-size:19px}
+.noms span:last-child{text-align:right}
+.gros{font:500 clamp(24px,5vw,30px)/1.1 Newsreader,Georgia,serif;margin:12px 0 2px}
+.gros b{display:block;font-weight:500;font-size:clamp(64px,17vw,96px);line-height:.95;letter-spacing:-.02em}
+.phrase{text-wrap:balance;max-width:27em;margin:8px auto 0}
+.paires{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.paires button{min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--trait);background:none;font-size:15px;cursor:pointer}
+.paires button[aria-pressed=true]{background:var(--texte);color:var(--fond);border-color:var(--texte)}
+@media(max-width:759px){.choix #plus{margin:-4px 0}.idees-titre{display:none}}
+@media(min-width:760px){.idees{flex-wrap:wrap;margin:0;padding:0}.outil{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:40px;padding:32px;align-items:center}}
+.bloc{margin-top:54px}
+.bloc>p{max-width:40em;color:var(--doux);margin:10px 0 20px}
+.ligne{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 16px;align-items:center;padding:11px 0;border-top:1px solid var(--trait)}
+.ligne .nom{line-height:1.25}
+.barres{display:grid;gap:4px}
+.barre{display:grid;grid-template-columns:minmax(0,1fr) 4.4em;gap:8px;align-items:center;font-variant-numeric:tabular-nums;font-size:15px;text-align:right}
+.barre i{display:block;height:9px;border-radius:0 4px 4px 0}
+.piste{display:flex;height:14px;border-radius:0 5px 5px 0;gap:2px}
+.piste i{height:100%}
+.piste i:last-child{border-radius:0 5px 5px 0}
+.parts{display:grid;gap:4px 28px;margin-bottom:26px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.part output{font:500 24px/1.2 Newsreader,Georgia,serif}
+.part input{grid-column:1/-1;width:100%;height:44px;margin:0;appearance:none;background:linear-gradient(var(--teinte),var(--teinte)) 0 50%/var(--p) 6px no-repeat,linear-gradient(var(--piste),var(--piste)) 0 50%/100% 6px no-repeat;cursor:pointer}
+.part input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--teinte);border:3px solid var(--fond);box-shadow:0 0 0 1.5px var(--teinte)}
+.part input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--teinte);border:3px solid var(--fond);box-shadow:0 0 0 1.5px var(--teinte)}
+.trois{display:grid;gap:34px}
+.trois h3{font-size:23px;margin-bottom:10px}
+.court .ligne{grid-template-columns:minmax(0,1fr) auto;padding:9px 0}
+.court .ligne .piste{grid-column:1/-1;height:7px}
+.court .val{font-variant-numeric:tabular-nums}
+@media(min-width:760px){.parts{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.trois{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px}.trois .large{grid-column:1/-1}}
+.savoir{display:grid;gap:26px;margin-top:20px}
+.savoir h3{font-size:22px;margin-bottom:6px}
+.savoir p{margin:0;color:var(--doux);max-width:34em}
+@media(min-width:760px){.savoir{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}}
+.suite{margin-top:60px;padding:32px 24px;background:#1E528C;color:#fff;border-radius:18px}
+.suite p{margin:12px 0 0;max-width:36em}
+.suite a{display:inline-flex;align-items:center;min-height:48px;margin-top:18px;padding:8px 22px;border-radius:10px;background:#fff;color:#1E528C;font-weight:600;text-decoration:none}
+.suite a:focus-visible{outline-color:#fff}
+</style>
+</head>
+<body class="doublons">
+<div class="page">
+  <header>
+    <a class="logo" href="./"><img src="images/logo.svg" alt="" width="52" height="39"><span>FUNDLIB<small>FUNDARE LIBERTATEM</small></span></a>
+    <nav><a href="./">Accueil</a></nav>
+  </header>
+<main>
+<h1>Mes ETF font‑ils doublon&nbsp;?</h1>
+<p class="tete">Choisissez-en deux ou trois. Vous voyez ce qu’ils ont en commun, et ce que le second ajoute vraiment.</p>
+
+<section class="outil" aria-label="Comparer des ETF">
+  <div class="choix">
+    <noscript><p>Cette page a besoin de JavaScript pour comparer les ETF.</p></noscript>
+    <div id="champs" class="choix"></div>
+    <button type="button" class="lien" id="plus">Ajouter un troisième ETF</button>
+    <div>
+      <p class="doux idees-titre" style="margin:0 0 8px;font-size:15px">Ou commencez par une question courante</p>
+      <div class="idees" id="idees"></div>
+    </div>
+  </div>
+  <div class="resultat" aria-live="polite">
+    <div class="paires" id="paires" hidden></div>
+    <div class="noms" id="noms"></div>
+    <svg viewBox="0 0 440 214" role="img" aria-labelledby="gros"><g id="disques"></g></svg>
+    <p class="gros" id="gros">…</p>
+    <p class="phrase" id="phrase">Lecture des compositions…</p>
+    <button type="button" class="lien" id="partager" hidden>Partager cette comparaison</button>
+  </div>
+</section>
+
+<section class="bloc" id="communes">
+  <h2 id="t-communes">Les sociétés présentes dans les deux</h2>
+  <p id="p-communes"></p>
+  <div id="l-communes"></div>
+</section>
+
+<section class="bloc">
+  <h2>Ce que vous possédez en tout</h2>
+  <p>Réglez la part de chaque ETF dans votre portefeuille.</p>
+  <div class="parts" id="parts"></div>
+  <div class="trois">
+    <div class="large"><h3>Vos dix premières sociétés</h3><div id="l-tout"></div></div>
+    <div class="court"><h3>Vos secteurs</h3><div id="l-secteurs"></div></div>
+    <div class="court"><h3>Vos pays</h3><div id="l-pays"></div></div>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Bon à savoir</h2>
+  <div class="savoir">
+    <div><h3>Un doublon n’est pas une faute</h3><p>On peut vouloir plus de sociétés américaines. L’important est de le savoir, et non de le découvrir un jour de baisse.</p></div>
+    <div><h3>Comment c’est calculé</h3><p>Pour chaque société, on garde le plus petit de ses deux poids, puis on additionne. Deux ETF qui suivent le même indice donnent 100&nbsp;%.</p></div>
+    <div><h3>D’où viennent les listes</h3><p>Des rapports déposés auprès du régulateur américain par des fonds qui suivent les mêmes indices. Elles ont deux à quatre mois de retard&nbsp;; leur date est écrite en bas de page.</p></div>
+    <div><h3>Votre choix reste chez vous</h3><p>Le calcul se fait dans votre navigateur. Pas de compte à créer, et vos choix ne partent nulle part.</p></div>
+  </div>
+</section>
+<section class="suite">
+  <h2>Et avec vos actions&nbsp;?</h2>
+  <p>L’application Fundlib fera ce calcul avec vos vrais montants, vos actions en direct et vos ETF, sans que rien ne sorte de votre téléphone. Bientôt sur Google Play.</p>
+  <a href="./">Découvrir Fundlib</a>
+</section>
+</main>
+<footer>
+  <p id="dates"></p>
+  <p>Ces chiffres décrivent des indices, pas vos ETF ligne par ligne&nbsp;: un ETF peut s’en écarter un peu. Ce n’est pas un conseil en investissement, ni une recommandation d’acheter ou de vendre.</p>
+  <p>Sources&nbsp;: rapports N-PORT et N-CSR déposés auprès de la SEC (États-Unis). Les noms d’indices, d’ETF et de sociétés appartiennent à leurs propriétaires&nbsp;; Fundlib n’est lié à aucun d’eux.</p>
+  <p><a href="./">Retour à l’accueil</a> · <a href="confidentialite.html">Confidentialité et avertissement</a> · <a href="mentions-legales.html">Mentions légales</a> · © 2026 Fundlib</p>
+</footer>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i), sur=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const pc=(x,d=0)=>(x*100).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d})+' %';
+const COULEURS=['var(--a)','var(--b)','var(--c)'];
+const IDEES=[['Monde et S&P 500','cw8','psp5'],['Monde et Nasdaq-100','cw8','pust'],['Monde et pays émergents','cw8','aeem'],['S&P 500 et Nasdaq-100','psp5','pust'],['Monde et Europe','cw8','pceu'],['Deux ETF Monde','cw8','wpea']];
+let D,ETF,PAR,sel=[],parts=[50,50],paire=[0,1];
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const rad=s=>s.split('.')[0].toLowerCase();
+function preparer(d){
+  D=d; for(const k in d.indices){const x=d.indices[k];x.par=new Map();for(let i=0;i<x.lignes.length;i+=2)x.par.set(x.lignes[i],x.lignes[i+1]/1e6)}
+  // à Paris d'abord, puis ceux dont la composition est connue
+  ETF=d.etf.map(([nom,symboles,isin,indice,v])=>{const s=symboles.split(' '),paris=s.find(x=>x.endsWith('.PA'));return{nom,isin,indice,symboles:s,court:rad(paris||s[0]).toUpperCase(),paris:!!paris,pea:v.includes('P'),couvert:v.includes('C'),cle:plat([nom,isin,...s.map(rad)].join(' '))}})
+    .sort((a,b)=>(!!b.indice-!!a.indice)||(b.paris-a.paris)||a.nom.localeCompare(b.nom,'fr'));
+  PAR=new Map();for(const e of ETF){if(!PAR.has(e.court.toLowerCase()))PAR.set(e.court.toLowerCase(),e);PAR.set(e.isin.toLowerCase(),e)}
+  for(const e of ETF)e.lien=PAR.get(e.court.toLowerCase())===e?e.court.toLowerCase():e.isin.toLowerCase();
+}
+function chercher(q){
+  const m=plat(q).split(' ').filter(Boolean);if(!m.length)return ETF.filter(e=>e.indice&&e.paris).slice(0,8);
+  const note=e=>(e.symboles.some(s=>rad(s)===m.join(''))?4:0)+(e.indice?2:0)+(e.paris?1:0);
+  return ETF.filter(e=>m.every(x=>(' '+e.cle).includes(' '+x))).sort((a,b)=>note(b)-note(a)).slice(0,12);
+}
+const ind=i=>D.indices[sel[i].indice], adresse=()=>sel.map(e=>e.lien).join('-');
+function commun(a,b){let c=0,ab=0,ba=0;for(const[k,p]of a.par){const q=b.par.get(k);if(q){c+=Math.min(p,q);ab+=p;ba+=q}}return{c,ab,ba}}
+/* l'écart entre deux disques égaux dont la partie commune vaut p */
+function ecart(p,r){if(p>=.995)return 0;if(p<=.002)return 2*r+10;let u=0,v=2*r;for(let i=0;i<40;i++){const d=(u+v)/2,l=2*r*r*Math.acos(d/(2*r))-d/2*Math.sqrt(4*r*r-d*d);l/(Math.PI*r*r)>p?u=d:v=d}return u}
+const barre=(p,max,c)=>`<div class="barre"><i style="width:${Math.max(1,p/max*100)}%;background:${c}"></i><span>${pc(p,1)}</span></div>`;
+
+function champs(){
+  $('champs').innerHTML=sel.map((e,i)=>`<div class="champ"><label for="etf${i}"><i class="pion" style="background:${COULEURS[i]}"></i>${['Premier','Deuxième','Troisième'][i]} ETF</label><input type="text" id="etf${i}" role="combobox" aria-expanded="false" aria-controls="liste${i}" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Nom, symbole ou code ISIN" value="${sur(e.court+', '+e.nom)}"><ul class="liste" id="liste${i}" role="listbox" hidden></ul></div>`).join('');
+  sel.forEach((_,i)=>{
+    const c=$('etf'+i),l=$('liste'+i);let trouves=[],k=0;
+    const montrer=()=>{trouves=chercher(c.value===sel[i].court+', '+sel[i].nom?'':c.value);k=trouves.findIndex(e=>e.indice);
+      l.innerHTML=trouves.map((e,j)=>`<li role="option" id="o${i}-${j}" aria-selected="${j===k}" aria-disabled="${!e.indice}"><b>${sur(e.court)}</b> ${sur(e.nom)}<small>${e.indice?sur(D.indices[e.indice].nom)+(e.pea?', éligible au PEA':'')+(e.couvert?', couvert contre le change':''):'Reconnu, composition pas encore lue'}</small></li>`).join('')||'<li aria-disabled="true">Aucun ETF à ce nom</li>';
+      l.hidden=false;c.setAttribute('aria-expanded','true')};
+    const fermer=()=>{l.hidden=true;c.setAttribute('aria-expanded','false');c.value=sel[i].court+', '+sel[i].nom};
+    const prendre=e=>{if(!e||!e.indice)return;sel[i]=e;fermer();c.blur();dessiner()};
+    c.addEventListener('focus',()=>{c.select();montrer()});c.addEventListener('input',montrer);c.addEventListener('blur',()=>setTimeout(fermer,120));
+    l.addEventListener('pointerdown',ev=>ev.preventDefault());
+    l.addEventListener('click',ev=>{const li=ev.target.closest('li[id]');if(li)prendre(trouves[+li.id.split('-')[1]])});
+    c.addEventListener('keydown',ev=>{if(ev.key==='Escape')fermer();if(ev.key==='Enter'){ev.preventDefault();prendre(trouves[k])}
+      if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();const n=trouves.length;let j=k;do{j=(j+(ev.key==='ArrowDown'?1:-1)+n)%n}while(j!==k&&!trouves[j].indice);k=j;[...l.children].forEach((x,y)=>x.setAttribute('aria-selected',y===k));l.children[k]?.scrollIntoView({block:'nearest'});c.setAttribute('aria-activedescendant',`o${i}-${k}`)}});
+  });
+  $('plus').textContent=sel.length<3?'Ajouter un troisième ETF':'Retirer le troisième ETF';
+  $('parts').innerHTML=sel.map((e,i)=>`<div class="part"><label for="part${i}"><i class="pion" style="display:inline-block;background:${COULEURS[i]}"></i> ${sur(e.court)}</label><output id="v${i}" for="part${i}"></output><input type="range" id="part${i}" min="0" max="100" step="5" value="${parts[i]}" style="--teinte:${COULEURS[i]};--p:${parts[i]}%"></div>`).join('');
+  sel.forEach((_,i)=>$('part'+i).addEventListener('input',ev=>{
+    parts[i]=+ev.target.value;if(sel.length===2){parts[1-i]=100-parts[i];$('part'+(1-i)).value=parts[1-i]}ensemble()}));
+}
+function dessiner(){
+  if(paire[1]>=sel.length)paire=[0,1];
+  const p=$('paires');p.hidden=sel.length<3;
+  if(sel.length>2)p.innerHTML=[[0,1],[0,2],[1,2]].map(([a,b])=>`<button type="button" data-p="${a}${b}" aria-pressed="${paire[0]===a&&paire[1]===b}">${sur(sel[a].court)} et ${sur(sel[b].court)} : ${pc(commun(ind(a),ind(b)).c)}</button>`).join('');
+  const[i,j]=paire,A=ind(i),B=ind(j),a=sel[i],b=sel[j],x=commun(A,B),meme=a.indice===b.indice,taux=meme?1:x.c,R=100,d=ecart(taux,R),cx=220;
+  $('noms').innerHTML=[[a,A],[b,B]].map(([e,I])=>`<span><b>${sur(e.court)}</b>${sur(I.nom)}</span>`).join('');
+  $('disques').innerHTML=`<circle cx="${cx-d/2}" cy="107" r="${R}" fill="${COULEURS[i]}" fill-opacity=".82"/><circle cx="${cx+d/2}" cy="107" r="${R}" fill="${COULEURS[j]}" fill-opacity=".72"/>`;
+  $('gros').innerHTML=`<b>${pc(taux)}</b> en commun`;
+  $('phrase').textContent=meme?`${a.court} et ${b.court} suivent le même indice, le ${A.nom}. Le second n’ajoute aucune société.`
+    :x.c<.005?`Aucune grande société en commun : ${b.court} apporte des sociétés que ${a.court} n’a pas.`
+    :`Sur 100 € placés dans ${a.court}, ${Math.round(x.ab*100)} € vont à des sociétés que ${b.court} détient aussi. Dans l’autre sens, c’est ${Math.round(x.ba*100)} € sur 100.`;
+  const cs=[...A.par].filter(([k])=>B.par.has(k)).map(([k,q])=>[D.noms[k],q,B.par.get(k)]).sort((u,v)=>v[1]+v[2]-u[1]-u[2]);
+  $('p-communes').textContent=cs.length?`${cs.length.toLocaleString('fr-FR')} sociétés se retrouvent des deux côtés. Voici les huit qui pèsent le plus.`:'Ces deux ETF n’ont aucune société en commun dans les listes que nous lisons.';
+  const max=Math.max(...cs.slice(0,8).flatMap(c=>[c[1],c[2]]),.001);
+  $('l-communes').innerHTML=cs.slice(0,8).map(c=>`<div class="ligne"><span class="nom">${sur(c[0])}</span><div class="barres">${barre(c[1],max,COULEURS[i])}${barre(c[2],max,COULEURS[j])}</div></div>`).join('');
+  ensemble();
+  const dates=[...new Set(sel.map(e=>D.indices[e.indice]))].map(I=>`${I.nom} au ${I.date.split('-').reverse().join('/')}`);
+  $('dates').textContent=`Compositions : ${dates.join(' ; ')}. ${ETF.filter(e=>e.indice).length} ETF comparables aujourd’hui.`;
+  try{history.replaceState(null,'','#'+adresse())}catch{}
+}
+function ensemble(){
+  const n=sel.map((_,i)=>parts[i]||0),t=n.reduce((u,v)=>u+v,0)||1,w=n.map(x=>x/t);
+  w.forEach((x,i)=>{$('v'+i).textContent=pc(x);$('part'+i).style.setProperty('--p',(parts[i]||0)+'%')});
+  const m=new Map();sel.forEach((_,i)=>{for(const[k,p]of ind(i).par){const y=m.get(k)||sel.map(()=>0);y[i]+=p*w[i];m.set(k,y)}});
+  const tri=[...m].map(([k,y])=>[D.noms[k],y,y.reduce((u,v)=>u+v,0)]).sort((u,v)=>v[2]-u[2]).slice(0,10),max=tri[0]?.[2]||1;
+  $('l-tout').innerHTML=tri.map(([nom,y,s])=>`<div class="ligne"><span class="nom">${sur(nom)}</span><div class="barre"><span class="piste" style="width:${s/max*100}%">${y.map((v,i)=>v?`<i style="width:${v/s*100}%;background:${COULEURS[i]}"></i>`:'').join('')}</span><span>${pc(s,1)}</span></div></div>`).join('');
+  for(const[q,id]of[['secteurs','l-secteurs'],['pays','l-pays']]){
+    const g=new Map();sel.forEach((_,i)=>ind(i)[q].forEach(([nom,p])=>g.set(nom,(g.get(nom)||0)+p/1e4*w[i])));
+    const l=[...g].filter(([nom,p])=>nom!=='Autres'&&p>=.005).sort((u,v)=>v[1]-u[1]).slice(0,6),h=l[0]?.[1]||1;
+    $(id).innerHTML=l.map(([nom,p])=>`<div class="ligne"><span>${sur(nom)}</span><span class="val">${pc(p)}</span><span class="piste" style="width:${p/h*100}%"><i style="width:100%;background:var(--accent)"></i></span></div>`).join('');
+  }
+}
+const choisir=l=>{const x=l.map(c=>PAR.get(c)).filter(e=>e&&e.indice).slice(0,3);if(x.length<2)return false;sel=x;parts=x.map(()=>x.length===2?50:35);paire=[0,1];champs();dessiner();return true};
+const depuisLAdresse=()=>choisir(location.hash.slice(1).toLowerCase().split('-'));
+$('idees').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&D)choisir(IDEES[b.dataset.i].slice(1))});
+$('paires').addEventListener('click',e=>{const b=e.target.closest('button');if(b){paire=[+b.dataset.p[0],+b.dataset.p[1]];dessiner()}});
+$('plus').addEventListener('click',()=>{if(!D)return;if(sel.length<3){sel.push(PAR.get('aeem'));parts=[35,35,35];paire=[0,2]}else{sel.pop();parts=[50,50];paire=[0,1]}champs();dessiner()});
+$('partager').addEventListener('click',async()=>{
+  const url=location.href,b=$('partager');
+  try{if(navigator.share)await navigator.share({title:document.title,text:$('phrase').textContent,url});else{await navigator.clipboard.writeText(url);b.textContent='Lien copié';setTimeout(()=>b.textContent='Partager cette comparaison',2500)}}catch(e){if(e&&e.name!=='AbortError'){b.textContent='Copiez l’adresse de la page';setTimeout(()=>b.textContent='Partager cette comparaison',4000)}}
+});
+addEventListener('hashchange',()=>D&&location.hash.slice(1)!==adresse()&&depuisLAdresse());
+fetch('donnees/etf.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{preparer(d);$('partager').hidden=false;
+  $('idees').innerHTML=IDEES.map((x,i)=>{const[a,b]=x.slice(1).map(c=>D.indices[PAR.get(c).indice]);return`<button type="button" data-i="${i}">${sur(x[0])} : ${pc(a===b?1:commun(a,b).c)}</button>`}).join('');
+  depuisLAdresse()||choisir(['cw8','psp5'])}).catch(()=>{$('gros').textContent='';$('phrase').textContent='Les compositions n’ont pas pu être lues. Rechargez la page.'});
+}
+</script>
+</body>
+</html>
